@@ -56,13 +56,34 @@
       ]
     }
   ],
-  "listActions": [{
-    "id": "exportListToPfb",
-    "label": "Export PFB",
-    "rightIcon" : "gen3:send",
-    "buttonLabel" : "Export",
-    "actionName" : "export-user-data-library",
-    "tooltip": "Export list to PFB"
+  "listActions": [  {
+    "id": "exportListToTerra",
+    "label": "Export: Terra",
+    "rightIcon": "gen3:send",
+    "buttonLabel": "Export",
+    "actionName": "export-user-data-library",
+    "tooltip": "Export list to Terra",
+    "outputAction": {
+      "name": "handoff-pfb-to-url",
+      "parameters": {
+        "targetURLTemplate": "https://terra.biodatacatalyst.nhlbi.nih.gov/#import-data?format=PFB&template=bdc&template=gen3&url={{PRESIGNED_URL}}",
+        "linkLabel": "Open in Terra"
+      }
+    }
+  }, {
+    "id": "exportListToSB",
+    "label": "Export: SB",
+    "rightIcon": "gen3:send",
+    "buttonLabel": "Export",
+    "actionName": "export-user-data-library",
+    "tooltip": "Export list to SB",
+    "outputAction": {
+      "name": "handoff-pfb-to-url",
+      "parameters": {
+        "targetURLTemplate": "https://platform.sb.biodatacatalyst.nhlbi.nih.gov/import/pfb?URL={{PRESIGNED_URL}}&source=bdc",
+        "linkLabel": "Open in SB"
+      }
+    }
   }
     ]
 }
